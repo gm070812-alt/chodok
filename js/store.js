@@ -28,9 +28,12 @@ class Store {
   }
 
   init() {
-    // Check if initial seed data is needed
-    if (!localStorage.getItem(STORAGE_KEYS.STUDENTS)) {
-      this.seedInitialData();
+    // If first visit, initialize empty students array and default service name
+    if (localStorage.getItem(STORAGE_KEYS.STUDENTS) === null) {
+      this.saveStudents([]);
+      if (!localStorage.getItem(STORAGE_KEYS.SERVICE_NAME)) {
+        localStorage.setItem(STORAGE_KEYS.SERVICE_NAME, '썸머스쿨');
+      }
     } else {
       // Auto clean-up any accumulated duplicate events in existing localStorage
       try {
