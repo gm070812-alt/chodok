@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>썸머스쿨 - 학생 및 출석 관리 시스템</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Pretendard Modern Web Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <!-- App Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- html2pdf.js for Clean Document PDF Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon-box">
+          <img src="assets/logo.png" alt="썸머스쿨 로고" class="logo-img" />
+        </div>
+        <div class="logo-text-group">
+          <span id="logo-service-name" class="logo-title">썸머스쿨</span>
+          <span class="logo-subtitle">출석부 관리</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- Dashboard -->
+        <a class="nav-item active" data-route="dashboard">
+          <i data-lucide="layout-grid"></i>
+          <span>대시보드</span>
+        </a>
+
+        <!-- Student Management Accordion Group -->
+        <div class="nav-group open" id="nav-group-student">
+          <div class="nav-group-header" id="nav-group-student-header">
+            <div class="group-title">
+              <i data-lucide="user-check"></i>
+              <span>학생 관리</span>
+            </div>
+            <i data-lucide="chevron-down" class="chevron-icon"></i>
+          </div>
+          <div class="nav-sub-list">
+            <a class="nav-sub-item" data-route="student-register">
+              <i data-lucide="user-plus"></i>
+              <span>학생 등록</span>
+            </a>
+            <a class="nav-sub-item" data-route="student-list">
+              <i data-lucide="list"></i>
+              <span>학생 목록</span>
+            </a>
+            <a class="nav-sub-item" data-route="demerits">
+              <i data-lucide="shield-alert"></i>
+              <span>벌점 관리</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Class Attendance Sheets -->
+        <a class="nav-item" data-route="attendance">
+          <i data-lucide="calendar-check"></i>
+          <span>반별 출석부</span>
+        </a>
+
+        <!-- Live Attendance Check -->
+        <a class="nav-item" data-route="check-attendance">
+          <i data-lucide="check-square"></i>
+          <span>출석체크</span>
+        </a>
+
+        <!-- Handover Notes -->
+        <a class="nav-item" data-route="handover">
+          <i data-lucide="clipboard-list"></i>
+          <span>인수인계</span>
+        </a>
+
+        <!-- Schedule Settings -->
+        <a class="nav-item" data-route="settings">
+          <i data-lucide="clock"></i>
+          <span>시간표 설정</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <div class="live-clock-container" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--slate-700);">
+              <i data-lucide="calendar" style="width: 15px; height: 15px; color: var(--primary-600);"></i>
+              <span id="live-header-date">--.--.-- (-)</span>
+              <span style="color: var(--slate-300); margin: 0 1px;">|</span>
+              <i data-lucide="clock" style="width: 15px; height: 15px; color: var(--primary-600);"></i>
+              <span id="live-header-time" class="font-mono" style="font-weight: 700; color: var(--slate-900);">--:--:--</span>
+            </div>
+            <div id="live-period-indicator" style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 9999px; font-size: 12px; font-weight: 700; background-color: var(--primary-50); color: var(--primary-700); border: 1px solid var(--primary-200);">
+              <span style="width: 6px; height: 6px; border-radius: 50%; background-color: var(--primary-600); display: inline-block;"></span>
+              <span id="live-period-text">교시 확인 중...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Live Service Name Inline Editor -->
+          <div class="service-name-box" title="서비스명을 직접 타이핑하여 변경할 수 있습니다">
+            <i data-lucide="pen-line"></i>
+            <input 
+              type="text" 
+              id="service-name-input" 
+              class="service-name-input" 
+              value="썸머스쿨" 
+              placeholder="서비스명 입력"
+              aria-label="서비스명 수정"
+            />
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Content Viewport -->
+      <main class="content-viewport" id="main-viewport">
+        <!-- Rendered by js/app.js router -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Modal Dialog Container -->
+  <div class="modal-backdrop" id="app-modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">알림</h3>
+        <button class="modal-close-btn" onclick="window.app.closeModal()">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="modal-body">
+        <!-- Dynamic Modal Body Content -->
+      </div>
+      <div class="modal-footer" id="modal-footer">
+        <!-- Dynamic Modal Footer Actions -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Offscreen Container for Clean PDF Generation -->
+  <div id="pdf-render-zone"></div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- App Main Entry Point (ES Module) -->
+  <script type="module" src="js/app.js?v=20260819_39"></script>
+</body>
+</html>

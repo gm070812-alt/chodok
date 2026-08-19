@@ -1,0 +1,290 @@
+/* ==========================================================================
+   Print & PDF Generation Specific Styles
+   Ensures clean document generation without web chrome, borders or sidebars
+   Optimized for 1-Page Class Attendance Sheet (Minimal Header + Compact Time Col)
+   ========================================================================== */
+
+/* Offscreen print rendering container */
+#pdf-render-zone {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 1040px;
+  background-color: #ffffff;
+  z-index: -100;
+  color: #111827;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+}
+
+.pdf-document {
+  padding: 24px 30px;
+  background-color: #ffffff;
+  color: #111827;
+  box-sizing: border-box;
+  page-break-after: always;
+}
+
+.pdf-document:last-child {
+  page-break-after: auto;
+}
+
+/* Specific Landscape 1-Page Fit for Attendance Sheets */
+.pdf-document.landscape-doc {
+  width: 1040px;
+  padding: 12px 18px;
+  box-sizing: border-box;
+  page-break-after: always;
+}
+
+/* Minimal Header for Attendance PDF */
+.pdf-header-compact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.5px solid #0f172a;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+
+.pdf-service-title-compact {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.3px;
+}
+
+.pdf-class-tag-compact {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0369a1;
+  background-color: #e0f2fe;
+  border: 1px solid #bae6fd;
+  padding: 2px 10px;
+  border-radius: 4px;
+  letter-spacing: -0.2px;
+}
+
+/* General PDF Header (for Schedule & Demerits) */
+.pdf-header {
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.pdf-service-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.4px;
+}
+
+.pdf-doc-subtitle {
+  font-size: 11.5px;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.pdf-meta-badge-box {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.pdf-meta-item {
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.pdf-meta-item span {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Document Tables */
+.pdf-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.pdf-table th {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  border: 1px solid #cbd5e1;
+  padding: 4px 2px;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.pdf-table th.time-head-col {
+  width: 65px;
+}
+
+.pdf-table td {
+  border: 1px solid #cbd5e1;
+  padding: 2.5px 4px;
+  vertical-align: middle;
+  text-align: center;
+  color: #1e293b;
+  font-size: 10px;
+}
+
+/* Ultra Compact Time Column on Left */
+.pdf-table td.time-col-compact {
+  font-weight: 700;
+  background-color: #f8fafc;
+  width: 65px;
+  white-space: nowrap;
+  padding: 2px 2px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.pdf-table td.time-col-compact .period-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.pdf-table td.time-col-compact .period-time-text {
+  font-size: 8px;
+  color: #64748b;
+  font-family: var(--font-mono, monospace);
+  line-height: 1.1;
+  margin-top: 1px;
+}
+
+.pdf-table td.break-cell {
+  background-color: #f8fafc;
+  color: #64748b;
+  font-weight: 600;
+  font-size: 10.5px;
+  padding: 3px;
+}
+
+/* Attendance Flow in PDF */
+.pdf-attendance-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  gap: 2px 5px;
+  text-align: left;
+  line-height: 1.25;
+}
+
+/* Student item in PDF with status overlays */
+.pdf-student-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #0f172a;
+  padding: 0 2px;
+  margin: 0 1px;
+}
+
+.pdf-overlay-img,
+.pdf-overlay-svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 1;
+  display: block;
+}
+
+.pdf-overlay-img.overlay-x,
+.pdf-overlay-svg.overlay-x {
+  width: 26px;
+  height: 15px;
+}
+
+.pdf-name-text {
+  position: relative;
+  z-index: 2;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.pdf-student-item.attend-excused-res .pdf-name-text {
+  color: #0055ff !important;
+  font-weight: 800 !important;
+}
+
+.pdf-student-item.attend-unexcused-res .pdf-name-text {
+  color: #e60000 !important;
+  font-weight: 800 !important;
+}
+
+.pdf-student-item.attend-excused-abs .pdf-name-text {
+  color: #94a3b8 !important;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: #ef4444;
+}
+
+/* Student name tag in PDF - fallback */
+.pdf-student-name {
+  display: inline-block;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #0f172a;
+  letter-spacing: -0.2px;
+}
+
+.pdf-footer-compact {
+  margin-top: 6px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #94a3b8;
+}
+
+.pdf-footer {
+  margin-top: 10px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #64748b;
+}
+
+/* Native Print media rules */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #pdf-render-zone, #pdf-render-zone * {
+    visibility: visible;
+  }
+  #pdf-render-zone {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
